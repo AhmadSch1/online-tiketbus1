@@ -1,0 +1,14 @@
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+
+export async function GET() {
+  const tickets = await prisma.ticket.findMany({
+    include: {
+      user: true,
+      schedule: true,
+    },
+    orderBy: { createdAt: 'desc' },
+  })
+
+  return NextResponse.json(tickets)
+}
